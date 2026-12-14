@@ -24,11 +24,3 @@ Here are some of the technologies and tools I work with:
 ![RevPi](https://img.shields.io/badge/-RevPi-FE7A16?style=flat-square&logo=raspberry-pi&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Command Line](https://img.shields.io/badge/Command_Line-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
-
-
-## Contact
-
-
-## GitHub Stats
-
-![Guti's GitHub Stats](https://github-readme-stats.vercel.app/api?username=yourusername&show_icons=true&theme=radical)
