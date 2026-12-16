@@ -3,12 +3,12 @@
 
 ## About Me
 
-I'm a passionate developer with expertise in industrial automation and software development. My core competencies include:
+I'm a  developer with expertise in industrial automation and software development. My core competencies include:
 
 - **Programming Languages**: Python, C++
 - **Automation Platforms**: TwinCAT, Siemens, Arduino, RaspberryPi
 
-I'm always eager to learn new technologies and collaborate on innovative projects.
+I'm always eager to learn new technologies and collaborate on projects.
 
 ## Skills
 
