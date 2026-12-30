@@ -2,8 +2,8 @@
 
 Automation developer working where industrial control meets modern software.
 
-- 🤖 **Robotics:** ROS 2, MoveIt 2, Universal Robots
-- 🏭 **PLC ↔ IT:** TwinCAT, Siemens, Apache PLC4X, RevPi
+- 🤖 **Robotics:** ROS , Universal Robots
+- 🏭 **PLC ↔ IT:** TwinCAT, Siemens, RevPi
 - 🏠 **After hours:** Home Assistant, Arduino, small Python tools
 
 ### How I work
