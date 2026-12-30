@@ -1,4 +1,4 @@
-<img src="assets/roboter.svg" width="100%" alt="Hi, I'm Guti. I make machines move. A robot arm picks blocks from a conveyor and spells GUTI.">
+<p><img src="assets/roboter.svg" width="100%" alt="Hi, I'm Guti. I make machines move. A robot arm picks blocks from a conveyor and spells GUTI."></p>
 
 Automation developer working where industrial control meets modern software.
 
