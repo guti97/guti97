@@ -1,0 +1,54 @@
+name: Pac-Man contribution graph
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/pacman.yml]
+
+permissions: {}
+
+jobs:
+  # Third-party action runs without write access; only the publish job can push.
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacman
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pacman
+          path: dist
+      - name: Replace the output branch
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s pacman-contribution-graph.svg
+          test -s pacman-contribution-graph-dark.svg
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pacman-contribution-graph.svg pacman-contribution-graph-dark.svg
+          git commit -qm "Update Pac-Man graph"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

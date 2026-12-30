@@ -1,24 +1,18 @@
-# ![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&duration=2000&pause=500&color=F75C7E&width=435&lines=Hi+there%2C+I'm+Guti!+%F0%9F%91%8B)
+<img src="assets/roboter.svg" width="100%" alt="Hi, I'm Guti. I make machines move. A robot arm picks blocks from a conveyor and spells GUTI.">
 
+Automation developer working where industrial control meets modern software.
 
-## About Me
+- 🤖 **Robotics:** ROS 2, MoveIt 2, Universal Robots
+- 🏭 **PLC ↔ IT:** TwinCAT, Siemens, Apache PLC4X, RevPi
+- 🏠 **After hours:** Home Assistant, Arduino, small Python tools
 
-I'm a  developer with expertise in industrial automation and software development. My core competencies include:
+### How I work
 
-- **Programming Languages**: Python, C++
-- **Automation Platforms**: TwinCAT, Siemens, Arduino, RaspberryPi
+<img src="assets/kontaktplan.svg" width="100%" alt="PLC ladder diagram: coffee and an idea lead to build, build without bugs leads to ship, ship and curiosity lead to learn.">
 
-I'm always eager to learn new technologies and collaborate on projects.
+### Insert coin
 
-## Skills
-
-Here are some of the technologies and tools I work with:
-
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/-C++-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)
-![TwinCAT](https://img.shields.io/badge/-TwinCAT-FF0000?style=flat-square&logo=beckhoff&logoColor=white)
-![Siemens](https://img.shields.io/badge/-Siemens-009999?style=flat-square&logo=siemens&logoColor=white)
-![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-![RevPi](https://img.shields.io/badge/-RevPi-FE7A16?style=flat-square&logo=raspberry-pi&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Command Line](https://img.shields.io/badge/Command_Line-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/guti97/guti97/output/pacman-contribution-graph-dark.svg">
+  <img src="https://raw.githubusercontent.com/guti97/guti97/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my GitHub contribution graph">
+</picture>
