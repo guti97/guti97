@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: abozanona/pacman-contribution-graph@main
+      - uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68
         with:
           github_user_name: ${{ github.repository_owner }}
       - uses: actions/upload-artifact@v4
