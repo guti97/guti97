@@ -10,9 +10,9 @@ Automation developer working where industrial control meets modern software.
 
 <img src="assets/kontaktplan.svg" width="100%" alt="PLC ladder diagram: coffee and an idea lead to build, build without bugs leads to ship, ship and curiosity lead to learn.">
 
-### Insert coin
+### Snake, fed by my commits
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/guti97/guti97/output/pacman-contribution-graph-dark.svg">
-  <img src="https://raw.githubusercontent.com/guti97/guti97/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my GitHub contribution graph">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/guti97/guti97/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/guti97/guti97/output/github-snake.svg" width="100%" alt="Snake eating my GitHub contribution graph">
 </picture>

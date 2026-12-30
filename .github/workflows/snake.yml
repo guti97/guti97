@@ -1,4 +1,4 @@
-name: Pac-Man contribution graph
+name: Snake contribution graph
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/pacman.yml]
+    paths: [.github/workflows/snake.yml]
 
 permissions: {}
 
@@ -18,12 +18,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68
+      # Image used by Platane/snk@v3, referenced by immutable digest.
+      - uses: docker://platane/snk@sha256:3a66a51ca8eaecc1e841bc8baae39bd88079e57419850d1ed005eee2bbfce940
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
       - uses: actions/upload-artifact@v4
         with:
-          name: pacman
+          name: snake
           path: dist/*.svg
           if-no-files-found: error
           retention-days: 1
@@ -37,18 +43,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: pacman
+          name: snake
           path: dist
       - name: Replace the output branch
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -s pacman-contribution-graph.svg
-          test -s pacman-contribution-graph-dark.svg
+          test -s github-snake.svg
+          test -s github-snake-dark.svg
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pacman-contribution-graph.svg pacman-contribution-graph-dark.svg
-          git commit -qm "Update Pac-Man graph"
+          git add github-snake.svg github-snake-dark.svg
+          git commit -qm "Update snake graph"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
