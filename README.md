@@ -10,6 +10,6 @@ Automation developer working where industrial control meets modern software.
 
 <img src="assets/kontaktplan.svg" width="100%" alt="PLC ladder diagram: coffee and an idea lead to build, build without bugs leads to ship, ship and curiosity lead to learn.">
 
-### What I work with
+### My year in code
 
-<img src="https://raw.githubusercontent.com/guti97/guti97/output/stats.svg" width="100%" alt="My GitHub statistics for the last 12 months: contributions, commits, pull requests, languages and weekly activity.">
+<img src="https://raw.githubusercontent.com/guti97/guti97/output/profile-night-rainbow.svg" width="100%" alt="3D rainbow graph of my GitHub contributions over the last year, with my languages and a radar chart of commits, issues, pull requests, reviews and repositories.">

@@ -1,0 +1,59 @@
+name: 3D contribution graph
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/profile-3d.yml]
+
+permissions: {}
+
+jobs:
+  # Third-party code runs without write access; only the publish job can push.
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Download generator (yoshi389111/github-profile-3d-contrib v0.9.3)
+        run: |
+          curl -fsSL --retry 3 -o generator.js https://raw.githubusercontent.com/yoshi389111/github-profile-3d-contrib/v0.9.3/dist/index.js
+          echo "981a9fd309b504c6d93770d798a1adf3243644d37b343290d70227fe061cd882  generator.js" | sha256sum -c
+      - name: Generate graph
+        env:
+          # Optional read-only token that also covers private repositories.
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+        run: node generator.js "$GITHUB_REPOSITORY_OWNER"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph
+          path: profile-3d-contrib/profile-night-rainbow.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: graph
+          path: dist
+      - name: Replace the output branch
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s profile-night-rainbow.svg
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-night-rainbow.svg
+          git commit -qm "Update 3D contribution graph"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
